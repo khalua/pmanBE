@@ -4,8 +4,8 @@
   <div class="flex justify-between items-center">
     <h1 class="text-2xl font-bold text-gray-900">Properties</h1>
     <div class="flex gap-3">
-      <%= link_to "Back to Dashboard", web_admin_dashboard_path, class: "text-sm text-indigo-600 hover:text-indigo-800" %>
-      <%= link_to "New Property", new_web_admin_property_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700" %>
+      <%= link_to "Back to Dashboard", web_admin_dashboard_path, class: "text-sm text-brand-600 hover:text-brand-800" %>
+      <%= link_to "New Property", new_web_admin_property_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-600 hover:bg-brand-700" %>
     </div>
   </div>
 
@@ -28,7 +28,7 @@
             <td class="px-4 py-3 text-sm text-gray-900"><%= property.name.presence || "-" %></td>
             <td class="px-4 py-3 text-sm text-gray-500"><%= property.address %></td>
             <td class="px-4 py-3">
-              <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full <%= property.house? ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800' %>">
+              <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full <%= property.house? ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-brand-800' %>">
                 <%= property.property_type.humanize %>
               </span>
             </td>
@@ -47,7 +47,7 @@
               <% end %>
             </td>
             <td class="px-4 py-3 text-sm flex gap-2">
-              <%= link_to "View", web_admin_property_path(property), class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+              <%= link_to "View", web_admin_property_path(property), class: "text-brand-600 hover:text-brand-800 font-medium" %>
               <%= link_to "Edit", edit_web_admin_property_path(property), class: "text-gray-600 hover:text-gray-800 font-medium" %>
               <%= button_to "Delete", web_admin_property_path(property), method: :delete,
                     data: { turbo_confirm: "Delete this property and all its units?" },

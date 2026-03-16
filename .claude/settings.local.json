@@ -42,7 +42,13 @@
       "mcp__claude_ai_Figma__generate_diagram",
       "Bash(bundle exec rails test:*)",
       "Bash(rails runner:*)",
-      "Bash(bundle exec rails routes:*)"
+      "Bash(bundle exec rails routes:*)",
+      "Skill(keybindings-help)",
+      "Skill(keybindings-help:*)",
+      "Bash(find /Users/tony/Documents/Code/pman -type f \\\\\\(-name *.md -o -name README* \\\\\\))",
+      "Bash(bundle exec:*)",
+      "Bash(xcrun simctl:*)",
+      "Bash(chmod +x /Users/tony/Documents/Code/pman/TestNotifications/send.sh)"
     ],
     "additionalDirectories": [
       "/Users/tony/Documents/Code/pman/"

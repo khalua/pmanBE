@@ -6,16 +6,16 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <%# Breadcrumb nav %>
   <nav class="flex items-center gap-2 text-sm text-gray-500 mb-4">
-    <%= link_to "Tenants", web_manager_tenants_path, class: "text-indigo-600 hover:text-indigo-800" %>
+    <%= link_to "Tenants", web_manager_tenants_path, class: "text-brand-600 hover:text-brand-800" %>
     <span>/</span>
     <% if @tenant.unit %>
       <%= link_to @tenant.unit.property.name.presence || @tenant.unit.property.address,
             web_manager_property_path(@tenant.unit.property),
-            class: "text-indigo-600 hover:text-indigo-800" %>
+            class: "text-brand-600 hover:text-brand-800" %>
       <span>/</span>
       <%= link_to @tenant.unit.identifier,
             edit_web_manager_property_unit_path(@tenant.unit.property, @tenant.unit),
-            class: "text-indigo-600 hover:text-indigo-800" %>
+            class: "text-brand-600 hover:text-brand-800" %>
       <span>/</span>
     <% end %>
     <span class="text-gray-700"><%= @tenant.name %></span>
@@ -70,7 +70,7 @@
             <% if @tenant.unit&.property %>
               <%= link_to @tenant.unit.property.name.presence || @tenant.unit.property.address,
                     web_manager_property_path(@tenant.unit.property),
-                    class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+                    class: "text-brand-600 hover:text-brand-800 font-medium" %>
             <% else %>
               <span class="text-gray-400">-</span>
             <% end %>
@@ -82,7 +82,7 @@
             <% if @tenant.unit %>
               <%= link_to @tenant.unit.identifier,
                     edit_web_manager_property_unit_path(@tenant.unit.property, @tenant.unit),
-                    class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+                    class: "text-brand-600 hover:text-brand-800 font-medium" %>
             <% else %>
               <span class="text-gray-400">-</span>
             <% end %>
@@ -114,7 +114,7 @@
             <%= f.date_field :move_out_date,
                   name: "tenant[move_out_date]",
                   value: @tenant.move_out_date || Date.current,
-                  class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2" %>
+                  class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm px-3 py-2" %>
           </div>
           <% btn_label = is_future_moveout ? "Update Move-out Date" : "Set Move-out Date" %>
           <% confirm_msg = is_future_moveout ? "Update move-out date for #{@tenant.name}?" : "Move out #{@tenant.name}?" %>
@@ -168,10 +168,10 @@
                   <%= case req.status
                       when 'submitted' then 'bg-yellow-100 text-yellow-800'
                       when 'vendor_quote_requested' then 'bg-purple-100 text-purple-800'
-                      when 'quote_received' then 'bg-blue-100 text-blue-800'
+                      when 'quote_received' then 'bg-blue-100 text-brand-800'
                       when 'quote_accepted' then 'bg-green-100 text-green-800'
                       when 'quote_rejected' then 'bg-red-100 text-red-800'
-                      when 'in_progress' then 'bg-blue-100 text-blue-800'
+                      when 'in_progress' then 'bg-blue-100 text-brand-800'
                       when 'completed' then 'bg-green-100 text-green-800'
                       when 'closed' then 'bg-gray-100 text-gray-600'
                       else 'bg-gray-100 text-gray-800'

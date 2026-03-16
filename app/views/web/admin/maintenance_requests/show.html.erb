@@ -4,7 +4,7 @@
   <div class="flex justify-between items-center">
     <h1 class="text-2xl font-bold text-gray-900"><%= @maintenance_request.issue_type %></h1>
     <div class="flex gap-3">
-      <%= link_to "Back", web_admin_maintenance_requests_path, class: "text-sm text-indigo-600 hover:text-indigo-800" %>
+      <%= link_to "Back", web_admin_maintenance_requests_path, class: "text-sm text-brand-600 hover:text-brand-800" %>
       <%= button_to "Delete", web_admin_maintenance_request_path(@maintenance_request), method: :delete,
             data: { turbo_confirm: "Delete this maintenance request? This cannot be undone." },
             class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700" %>
@@ -35,7 +35,7 @@
       <% steps.each_with_index do |step, i| %>
         <div class="flex items-center <%= 'flex-1' unless i == steps.length - 1 %>">
           <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center
-            <%= current_index >= i ? 'bg-blue-600' : 'bg-gray-300' %>">
+            <%= current_index >= i ? 'bg-brand-600' : 'bg-gray-300' %>">
             <% if current_index > i %>
               <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             <% elsif current_index == i %>
@@ -43,7 +43,7 @@
             <% end %>
           </div>
           <% unless i == steps.length - 1 %>
-            <div class="flex-1 h-1 mx-2 <%= current_index > i ? 'bg-blue-600' : 'bg-gray-300' %>"></div>
+            <div class="flex-1 h-1 mx-2 <%= current_index > i ? 'bg-brand-600' : 'bg-gray-300' %>"></div>
           <% end %>
         </div>
       <% end %>
@@ -68,7 +68,7 @@
           <%= case @maintenance_request.status
               when 'submitted' then 'bg-yellow-100 text-yellow-800'
               when 'completed' then 'bg-green-100 text-green-800'
-              when 'in_progress' then 'bg-blue-100 text-blue-800'
+              when 'in_progress' then 'bg-blue-100 text-brand-800'
               else 'bg-gray-100 text-gray-800'
               end %>">
           <%= @maintenance_request.status.humanize %>
@@ -166,7 +166,7 @@
       <div class="mt-4 space-y-4">
         <% filtered_chat.each do |message| %>
           <div class="flex items-start gap-3">
-            <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center <%= message['role'] == 'user' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600' %>">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center <%= message['role'] == 'user' ? 'bg-blue-100 text-brand-600' : 'bg-green-100 text-green-600' %>">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <% if message['role'] == 'user' %>
                   <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>

@@ -27,7 +27,7 @@
         <div>
           <%= f.label :name, class: "block text-sm font-medium text-gray-700" do %>Name <span class="text-red-500">*</span><% end %>
           <% invite_name = @manager_invitation ? @manager_invitation.manager_name : @invitation.tenant_name %>
-          <%= f.text_field :name, value: invite_name, required: true, autofocus: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 border" %>
+          <%= f.text_field :name, value: invite_name, required: true, autofocus: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 px-3 py-2 border" %>
         </div>
 
         <div>
@@ -38,24 +38,24 @@
 
         <div>
           <%= f.label :cell_phone, class: "block text-sm font-medium text-gray-700" do %>Cell phone <span class="text-red-500">*</span><% end %>
-          <%= f.telephone_field :cell_phone, required: true, placeholder: "(555) 123 - 4567", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 border", data: { controller: "phone-format" } %>
+          <%= f.telephone_field :cell_phone, required: true, placeholder: "(555) 123 - 4567", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 px-3 py-2 border", data: { controller: "phone-format" } %>
         </div>
 
         <div>
           <%= f.label :password, class: "block text-sm font-medium text-gray-700" do %>Password <span class="text-red-500">*</span><% end %>
-          <%= f.password_field :password, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 border" %>
+          <%= f.password_field :password, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 px-3 py-2 border" %>
         </div>
         <div>
           <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-700" do %>Confirm password <span class="text-red-500">*</span><% end %>
-          <%= f.password_field :password_confirmation, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 border" %>
+          <%= f.password_field :password_confirmation, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 px-3 py-2 border" %>
         </div>
       </div>
 
-      <%= f.submit "Create account & accept invitation", class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer" %>
+      <%= f.submit "Create account & accept invitation", class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 cursor-pointer" %>
     <% end %>
 
     <p class="text-center text-sm text-gray-500">
-      Already have an account? <%= link_to "Log in", login_path, class: "text-indigo-600 hover:text-indigo-500" %>
+      Already have an account? <%= link_to "Log in", login_path, class: "text-brand-600 hover:text-brand-700" %>
     </p>
   </div>
 </div>

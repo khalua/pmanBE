@@ -3,7 +3,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <div class="flex justify-between items-center">
     <h1 class="text-2xl font-bold text-gray-900">Manage Users</h1>
-    <%= link_to "Back to Dashboard", web_admin_dashboard_path, class: "text-sm text-indigo-600 hover:text-indigo-800" %>
+    <%= link_to "Back to Dashboard", web_admin_dashboard_path, class: "text-sm text-brand-600 hover:text-brand-800" %>
   </div>
 
   <div class="mt-6 bg-white shadow rounded-lg overflow-hidden">
@@ -28,7 +28,7 @@
               <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full
                 <%= case user.role
                     when 'super_admin' then 'bg-purple-100 text-purple-800'
-                    when 'property_manager' then 'bg-blue-100 text-blue-800'
+                    when 'property_manager' then 'bg-blue-100 text-brand-800'
                     when 'tenant' then 'bg-green-100 text-green-800'
                     end %>">
                 <%= user.role.humanize %>
