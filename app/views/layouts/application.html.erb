@@ -30,7 +30,13 @@
         </div>
         <div class="flex items-center space-x-4">
           <% if current_user %>
-            <% profile_path = current_user.property_manager? ? edit_web_manager_profile_path : web_preferences_path %>
+            <% profile_path = if current_user.property_manager?
+                                edit_web_manager_profile_path
+                              elsif current_user.tenant?
+                                edit_web_tenant_profile_path
+                              else
+                                web_preferences_path
+                              end %>
             <%= link_to current_user.name, profile_path, class: "text-gray-700 text-sm hover:text-indigo-600" %>
             <%= button_to "Log out", logout_path, method: :delete, form_class: "flex items-center", class: "text-sm text-gray-500 hover:text-gray-700 bg-transparent border-0 p-0 m-0 cursor-pointer" %>
           <% else %>
