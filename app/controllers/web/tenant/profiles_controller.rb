@@ -8,17 +8,33 @@ class Web::Tenant::ProfilesController < WebController
 
   def update
     @user = current_user
+
+    if password_change_requested? && !current_user.authenticate(params[:current_password].to_s)
+      flash.now[:alert] = "Current password is incorrect."
+      render :edit, status: :unprocessable_entity
+      return
+    end
+
     if @user.update(profile_params)
-      redirect_to web_tenant_dashboard_path, notice: "Profile updated successfully."
+      redirect_to edit_web_tenant_profile_path, notice: "Profile updated successfully."
     else
+      flash.now[:alert] = @user.errors.full_messages.join(", ")
       render :edit, status: :unprocessable_entity
     end
   end
 
   private
 
+  def password_change_requested?
+    params[:password].present?
+  end
+
   def profile_params
-    params.require(:user).permit(:email, :cell_phone)
+    if password_change_requested?
+      params.require(:user).permit(:name, :cell_phone, :email, :password, :password_confirmation)
+    else
+      params.require(:user).permit(:name, :cell_phone, :email)
+    end
   end
 
   def require_tenant!
